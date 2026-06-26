@@ -1,1 +1,25 @@
+# parsing
+bibtexparser
 
+# abstract enrichment
+requests
+tqdm
+xmltodict
+
+# embedding
+torch
+transformers
+adapters
+numpy
+
+# vector store
+chromadb
+
+# hybrid search
+rank-bm25
+
+# llm
+openai
+
+# config
+python-dotenv
