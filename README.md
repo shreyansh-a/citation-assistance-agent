@@ -1,5 +1,5 @@
 # BibRAG: Citation assistant for academeic writing
-A RAG pipeline that takes a collection of references (.bib) and a text input and returns the most relevant citations for the given text, making the academic writing process faster and grounded in user's own library.
+A RAG (Retrieval-Augmented Generation) pipeline that takes a collection of references (.bib) and a text input and returns the most relevant citations for the given text, making the academic writing process faster and grounded in user's own library.
 
 ## How it works
 
