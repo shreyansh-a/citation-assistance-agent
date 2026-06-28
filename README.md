@@ -1,7 +1,7 @@
 # BibRAG: Citation assistant for academeic writing
 A RAG pipeline that takes a collection of references (.bib) and a text input and returns the most relevant citations for the given text.
 
-# How it works
+## How it works
 
 ```
 references.bib
@@ -24,7 +24,7 @@ Output: ranked @bibtex keys with one-line justifications
 ```
 ---
 
-# Features
+## Features
 
 - Structured .bib parsing: extracts title, abstract, keywords, authors, year per entry
 - Automatic abstract enrichment: three-stage fallback: DOI lookup → title search → arXiv ID, all via free public APIs
@@ -32,7 +32,7 @@ Output: ranked @bibtex keys with one-line justifications
 - Hybrid search: combines semantic similarity (SPECTER2) with keyword matching (BM25) via Reciprocal Rank Fusion
 - Hallucination guard: programmatically strips any citation key not present in the retrieved candidate set
 
-# Quickstart
+## Quickstart
 
 # 1. Clone and setup environment
 
@@ -74,8 +74,9 @@ python embed_specter2.py         # → records_embedded.json
 # index into ChromaDB
 python index_chroma.py           # → ./chroma_db/
 ```
+---
 
-# Get citation suggestions
+## Get citation suggestions
 
 ```bash
 python pipeline.py
@@ -174,16 +175,19 @@ There is a corresponding asymptotic symmetry group near the black hole horizon.
 
 q
 ```
+---
 
-# Windows note
+## Windows note
 
 SPECTER2 downloads via HuggingFace Hub, which uses symlinks for caching. On Windows, symlinks require Developer Mode or Administrator privileges. If you see `OSError: [WinError 1314]`:
 
--Go to Settings → System → For developers → Developer Mode → On, or
-
--Run your terminal as Administrator
+- Go to **Settings → System → For developers → Developer Mode → On**, or
+- Run your terminal as Administrator
 
 The model (~1.5 GB) downloads once and is cached locally. Subsequent runs load from cache instantly.
+
+---
+
 
 # Configuration reference
 
@@ -191,7 +195,7 @@ All parameters are set in `.env` and loaded via `config.py`.
 
 | Variable | Default | Description |
 |---|---|---|
-| `OPENAI_API_KEY` | — | Your OpenAI API key |
+| `OPENAI_API_KEY` | — | OpenAI API key to run the LLM |
 | `MODEL_NAME` | `gpt-4o-mini` | OpenAI model to use for citation ranking |
 | `TOP_K` | `20` | Candidates fetched from each ranker before RRF |
 | `TOP_N` | `10` | Final candidates passed to the LLM after fusion |
