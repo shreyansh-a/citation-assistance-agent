@@ -1,5 +1,5 @@
 # BibRAG: Citation assistant for academeic writing
-A RAG pipeline that takes a collection of references (.bib) and a text input and returns the most relevant citations for the given text.
+A RAG pipeline that takes a collection of references (.bib) and a text input and returns the most relevant citations for the given text, making the academic writing process faster and grounded in user's own library.
 
 ## How it works
 
@@ -85,9 +85,8 @@ python pipeline.py
 ```
 Paste any paragraph at the prompt, hit enter on a blank line, and get back ranked citations.
 
-### Demo run
-
-For this run, references.bib file from the PhD thesis ``Echoes of infrared universality: Soft theorems and asymptotic symmetries beyond the leading order`` (https://inspirehep.net/literature/3063860) was used for embedding. The file contains 1629 entries of which 1608 were missing abstract. After running enrich_abstracts.py, 1215 abstracts were retrieved (1021 from semantic scholar and 194 from arXiv). The missing abstracts are typically from old papers that are not indexed by either services. The example paragraphs were tried related to the topic of the thesis and the suggested citations were manually verified. Example run:
+### Demo
+The pipeline was tested on the reference list from the PhD thesis *Echoes of infrared universality: Soft theorems and asymptotic symmetries beyond the leading order* (https://inspirehep.net/literature/3063860). The `.bib` file contains 1,629 entries, of which 1,608 were missing abstracts. After running `enrich_abstracts.py`, 1,215 abstracts were successfully retrieved, of which 1,021 were retrieved via Semantic Scholar and 194 via arXiv. The remaining 393 unfound entries are typically older papers not indexed by either service. Test paragraphs on topics related to the thesis were used as input, and the suggested citations were manually verified for relevance. Example run:
 
 ```
 Paste your paragraph (blank line to submit, 'q' to quit):
@@ -204,5 +203,31 @@ All parameters are set in `.env` and loaded via `config.py`.
 | `RECORDS_PATH` | `records_embedded.json` | Path to embedded records file |
 | `DB_PATH` | `./chroma_db` | ChromaDB persistence directory |
 | `COLLECTION_NAME` | `bib_references` | ChromaDB collection name |
+
+---
+
+## Dependencies
+
+| Package | Purpose |
+|---|---|
+| `bibtexparser` | Parse `.bib` files |
+| `requests`, `xmltodict` | Abstract enrichment API calls |
+| `torch`, `transformers`, `adapters` | SPECTER2 embedding model |
+| `numpy` | Embedding array handling |
+| `chromadb` | Local vector store |
+| `rank-bm25` | BM25 keyword index |
+| `openai` | LLM citation ranking |
+| `python-dotenv` | `.env` config loading |
+| `tqdm` | Progress bars |
+
+---
+
+## Roadmap
+
+- [ ] Web UI
+- [ ] Batch mode: process an entire `.tex` file section by section
+- [ ] Export suggestions directly as formatted citation list
+- [ ] Support for multiple `.bib` files
+- [ ] CrossRef as a fourth abstract enrichment source
 
 ---
