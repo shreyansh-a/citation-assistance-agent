@@ -24,3 +24,10 @@ Output: ranked @bibtex keys with one-line justifications
 ```
 ---
 
+# Features
+
+- Structured .bib parsing: extracts title, abstract, keywords, authors, year per entry
+- Automatic abstract enrichment: three-stage fallback: DOI lookup → title search → arXiv ID, all via free public APIs
+- Academic embeddings: uses SPECTER2, trained on citation relationships between papers
+- Hybrid search: combines semantic similarity (SPECTER2) with keyword matching (BM25) via Reciprocal Rank Fusion
+- Hallucination guard: programmatically strips any citation key not present in the retrieved candidate set
