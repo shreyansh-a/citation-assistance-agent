@@ -31,3 +31,16 @@ Output: ranked @bibtex keys with one-line justifications
 - Academic embeddings: uses SPECTER2, trained on citation relationships between papers
 - Hybrid search: combines semantic similarity (SPECTER2) with keyword matching (BM25) via Reciprocal Rank Fusion
 - Hallucination guard: programmatically strips any citation key not present in the retrieved candidate set
+
+# One time set-up
+
+```bash
+# parse + enrich abstracts
+python enrich_abstracts.py       # → records_enriched.json
+
+# embed with SPECTER2
+python embed_specter2.py         # → records_embedded.json
+
+# index into ChromaDB
+python index_chroma.py           # → ./chroma_db/
+```
