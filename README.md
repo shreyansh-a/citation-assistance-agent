@@ -180,6 +180,19 @@ q
 SPECTER2 downloads via HuggingFace Hub, which uses symlinks for caching. On Windows, symlinks require Developer Mode or Administrator privileges. If you see `OSError: [WinError 1314]`:
 
 -Go to Settings → System → For developers → Developer Mode → On, or
+
 -Run your terminal as Administrator
 
 The model (~1.5 GB) downloads once and is cached locally. Subsequent runs load from cache instantly.
+
+# Configuration reference
+
+All parameters are set in `.env` and loaded via `config.py`.
+Variable |	Default |	Description
+`OPENAI_API_KEY`	| —	| Your OpenAI API key
+`MODEL_NAME`	`gpt-4o-mini`	OpenAI model to use for citation ranking
+`TOP_K`	`20`	Candidates fetched from each ranker before RRF
+`TOP_N`	`10`	Final candidates passed to the LLM after fusion
+`RECORDS_PATH`	`records_embedded.json`	Path to embedded records file
+`DB_PATH`	`./chroma_db`	ChromaDB persistence directory
+`COLLECTION_NAME`	`bib_references`	ChromaDB collection name
