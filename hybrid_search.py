@@ -1,10 +1,9 @@
 import json
 from rank_bm25 import BM25Okapi
 import chromadb
+from config import COLLECTION_NAME, DB_PATH
 
-DB_PATH         = "./chroma_db"
-COLLECTION_NAME = "bib_references"
-K               = 60   # RRF constant — don't change unless you have a reason
+K = 60   # RRF constant
 
 
 def build_bm25_index(records: list[dict]):
