@@ -11,8 +11,8 @@ from transformers import AutoTokenizer
 from adapters import AutoAdapterModel
 
 MODEL_NAME = "allenai/specter2_base"
-ADAPTER    = "allenai/specter2"  # proximity adapter (best for retrieval)
-BATCH_SIZE = 8                    # reduce to 4 if you run out of memory
+ADAPTER    = "allenai/specter2"  # proximity adapter
+BATCH_SIZE = 8                   
 
 
 def load_model():
