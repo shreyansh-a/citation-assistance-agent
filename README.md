@@ -190,8 +190,11 @@ The model (~1.5 GB) downloads once and is cached locally. Subsequent runs load f
 All parameters are set in `.env` and loaded via `config.py`.
 
 |Variable |	Default |	Description |
+
 |`OPENAI_API_KEY`	| —	| OpenAI API key to run LLM|
+
 |`MODEL_NAME`|	`gpt-4o-mini`|	OpenAI model to use for citation ranking|
+
 |`TOP_K`|	`20`|	Candidates fetched from each ranker before RRF|
 |`TOP_N`|	`10`	|Final candidates passed to the LLM after fusion|
 |`RECORDS_PATH`|	`records_embedded.json`|	Path to embedded records file|
