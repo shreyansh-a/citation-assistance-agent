@@ -188,11 +188,12 @@ The model (~1.5 GB) downloads once and is cached locally. Subsequent runs load f
 # Configuration reference
 
 All parameters are set in `.env` and loaded via `config.py`.
-Variable |	Default |	Description
-`OPENAI_API_KEY`	| —	| Your OpenAI API key
-`MODEL_NAME`	`gpt-4o-mini`	OpenAI model to use for citation ranking
-`TOP_K`	`20`	Candidates fetched from each ranker before RRF
-`TOP_N`	`10`	Final candidates passed to the LLM after fusion
-`RECORDS_PATH`	`records_embedded.json`	Path to embedded records file
-`DB_PATH`	`./chroma_db`	ChromaDB persistence directory
-`COLLECTION_NAME`	`bib_references`	ChromaDB collection name
+
+|Variable |	Default |	Description |
+|`OPENAI_API_KEY`	| —	| OpenAI API key to run LLM|
+|`MODEL_NAME`|	`gpt-4o-mini`|	OpenAI model to use for citation ranking|
+|`TOP_K`|	`20`|	Candidates fetched from each ranker before RRF|
+|`TOP_N`|	`10`	|Final candidates passed to the LLM after fusion|
+|`RECORDS_PATH`|	`records_embedded.json`|	Path to embedded records file|
+|`DB_PATH`|	`./chroma_db`|	ChromaDB persistence directory|
+|`COLLECTION_NAME`|	`bib_references`	|ChromaDB collection name|
