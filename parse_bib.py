@@ -26,6 +26,14 @@ def extract_fields(entries: list[dict]) -> list[dict]:
         keywords = entry.get("keywords", "").strip()
         authors  = entry.get("author", "").strip()
         year     = entry.get("year", "").strip()
+        doi      = entry.get("doi", "").strip()    # doi, eprint arxivid, and url are for lookup during enrichment
+        eprint   = entry.get("eprint", "").strip()
+        arxivid  = entry.get("arxivid", "").strip()
+        url      = entry.get("url", "").strip()
+
+        # skip entries without a title
+        if not title:
+            continue
 
         # normalise keyword separators (some bibs use ";" some use ",")
         kw_list = [
@@ -48,8 +56,12 @@ def extract_fields(entries: list[dict]) -> list[dict]:
             "keywords":  kw_list,
             "authors":   authors,
             "year":      year,
+            "doi":       doi,
+            "eprint":     eprint,
+            "arxivid":   arxivid,
+            "url":       url,
             "embed_text": embed_text,  # ready for embedding
-            "has_abstract": bool(abstract),
+            "has_abstract": bool(abstract),    # enrich the entries that do not have abstract
         })
 
     return records
