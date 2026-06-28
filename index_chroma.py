@@ -31,7 +31,7 @@ def build_index(records: list[dict]) -> chromadb.Collection:
             "keywords":     ", ".join(rec.get("keywords", [])),
         })
 
-    # upsert in one call — safe to re-run, updates existing entries
+    # upsert in one call, safe to re-run, updates existing entries
     collection.upsert(
         ids=ids,
         embeddings=embeddings,
