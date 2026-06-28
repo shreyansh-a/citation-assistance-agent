@@ -1,9 +1,6 @@
 import json
 import chromadb
-
-COLLECTION_NAME = "bib_references"
-DB_PATH         = "./chroma_db"   # persists to disk
-
+from config import COLLECTION_NAME, DB_PATH
 
 def build_index(records: list[dict]) -> chromadb.Collection:
     client = chromadb.PersistentClient(path=DB_PATH)
