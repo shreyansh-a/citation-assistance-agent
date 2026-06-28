@@ -178,6 +178,8 @@ q
 # Windows note
 
 SPECTER2 downloads via HuggingFace Hub, which uses symlinks for caching. On Windows, symlinks require Developer Mode or Administrator privileges. If you see `OSError: [WinError 1314]`:
+
 -Go to Settings → System → For developers → Developer Mode → On, or
 -Run your terminal as Administrator
+
 The model (~1.5 GB) downloads once and is cached locally. Subsequent runs load from cache instantly.
