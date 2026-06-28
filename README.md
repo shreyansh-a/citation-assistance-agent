@@ -32,7 +32,37 @@ Output: ranked @bibtex keys with one-line justifications
 - Hybrid search: combines semantic similarity (SPECTER2) with keyword matching (BM25) via Reciprocal Rank Fusion
 - Hallucination guard: programmatically strips any citation key not present in the retrieved candidate set
 
-# One time set-up
+# Quickstart
+
+# 1. Clone and setup environment
+
+```bash
+git clone https://github.com/shreyansh-a/bibrag.git
+cd bibrag
+
+python -m venv .venv
+source venv/bin/activate        # Windows: venv\Scripts\activate
+
+pip install -r requirements.txt
+```
+
+# 2. Comfigure `.env`
+
+```bash
+cp .env.example .env
+```
+Edit `.env`:
+```bash
+OPENAI_API_KEY=sk-...
+MODEL_NAME=gpt-4o-mini
+TOP_K=20
+TOP_N=10
+RECORDS_PATH=records_embedded.json
+DB_PATH=./chroma_db
+COLLECTION_NAME=bib_references
+```
+
+# 3. Setup the vector store
 
 ```bash
 # parse + enrich abstracts
@@ -44,3 +74,11 @@ python embed_specter2.py         # → records_embedded.json
 # index into ChromaDB
 python index_chroma.py           # → ./chroma_db/
 ```
+
+# Get citation suggestions
+
+```bash
+python pipeline.py
+```
+Paste any paragraph at the prompt, hit enter on a blank line, and get back ranked citations.
+Example output:
