@@ -28,7 +28,7 @@ Output: ranked @bibtex keys with one-line justifications
 
 - Structured .bib parsing: extracts title, abstract, keywords, authors, year per entry
 - Automatic abstract enrichment: three-stage fallback: DOI lookup → title search → arXiv ID, all via free public APIs
-- Academic embeddings: uses SPECTER2, trained on citation relationships between papers
+- Academic embeddings: uses SPECTER2, trained on citation relationships between papers; asymmetric embedding for bib entries and queries
 - Hybrid search: combines semantic similarity (SPECTER2) with keyword matching (BM25) via Reciprocal Rank Fusion
 - Hallucination guard: programmatically strips any citation key not present in the retrieved candidate set
 
@@ -83,6 +83,8 @@ python pipeline.py
 Paste any paragraph at the prompt, hit enter on a blank line, and get back ranked citations.
 
 # Demo run
+
+For this run, references.bib file from the PhD thesis ``Echoes of infrared universality: Soft theorems and asymptotic symmetries beyond the leading order`` (https://inspirehep.net/literature/3063860) was used for embedding. The file contains 1629 entries of which 1608 were missing abstract. After running enrich_abstracts.py, 1215 abstracts were retrieved (1021 from semantic scholar and 194 from arXiv). The missing abstracts are typically from old papers that are not indexed by either services. The example paragraphs were tried related to the topic of the thesis and the suggested citations were manually verified. Example run:
 
 ```
 Paste your paragraph (blank line to submit, 'q' to quit):
